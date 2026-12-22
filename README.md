@@ -1,3 +1,15 @@
+# GE Football Analysis
+
+**[Apri la cartella GE](GE/)** · [Guida in italiano](GE/README.md) · [Edizione offline](GE/GE_Football_Analysis.html)
+
+Scarica il file HTML con **Download raw file** e aprilo nel browser. L’edizione italiana importa XML Sportscode, collega il video locale, raggruppa le azioni per fase e genera un report per lo staff. Il modello pubblico non contiene dati di partite. Conserva i tuoi file privati fuori dal repository.
+
+## Progetto di origine
+
+La documentazione seguente si riferisce all’editor originale, mantenuto separato dall’edizione GE.
+
+---
+
 <p align="center"><img src="static/brand/logo-256.png" alt="MyFootballLens logo" width="160"></p>
 
 # MyFootballLens — lightweight football video analysis

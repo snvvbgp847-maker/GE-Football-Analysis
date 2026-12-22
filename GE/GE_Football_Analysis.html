@@ -1,0 +1,347 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>GE Football Analysis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e42;background:#eef3f6;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--sky:#0a749f;--lime:#caf05c;--nav:#102739;--line:#dce5eb}
+header{background:var(--nav);color:white}header>div,main{max-width:1380px;margin:auto;padding:21px 4%}header>div,.row,.tools,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-size:18px;font-weight:650;letter-spacing:-.4px;margin-right:auto}.brand b{font-style:italic;letter-spacing:-1px;color:var(--lime);font-weight:900;font-size:23px;margin-right:8px}.pill,.k,th{font-size:11px;letter-spacing:1.15px;font-weight:750;text-transform:uppercase}.pill{color:var(--lime);margin-right:14px}button,input,select,textarea,.btn{font:inherit;color:inherit;border:1px solid #cddbe4;border-radius:8px;padding:8px 12px;background:white;max-width:100%}button,.btn{cursor:pointer;font-weight:600;transition:background .15s}button:hover,.btn:hover{border-color:var(--sky);background:#e8f6fc}button:focus-visible,select:focus-visible{outline:3px solid #54bbe8}header button,header .btn{background:#1b3b50;border-color:#446073;color:white}header button:hover,header .btn:hover{color:var(--nav)}button.accent,.accent{background:var(--lime);border-color:var(--lime);color:#142e42}.accent:hover{background:#dafb84}.strong{background:var(--nav);color:white}.strong:hover{background:#21526d}.push{margin-left:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);line-height:1.25;letter-spacing:-1px;margin:6px 0}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:15px;margin-bottom:8px}.sub,small,.k,th{color:#526b7d}.k{color:var(--sky)}small,.sub{font-size:12px}.row{justify-content:space-between}.mast{padding:10px 0 17px}.mast select{max-width:275px}nav{gap:20px;border-bottom:1px solid #cbd9e3;margin-bottom:21px;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#51697d;padding:11px 1px}nav .current{color:var(--sky);border-color:var(--sky)}
+.sheet,.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}.grid>.sheet+.sheet{margin-top:0}.sheet+.sheet,.grid+.sheet,.sheet+.grid{margin-top:16px}.grid,.cards,.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.cols{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(4,1fr);margin:0 0 16px}.card{padding:16px 19px}.card:first-child{background:var(--nav);color:white}.card:first-child .k,.card:first-child small{color:#b4d7e6}.card:first-child strong{color:var(--lime)}.card strong{display:block;font-size:34px;letter-spacing:-1.3px}.sheet h2{margin-bottom:5px}.bar{height:9px;background:#e8f1f5;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#21a4d5;border-radius:6px}.meter{display:grid;grid-template-columns:minmax(122px,1fr) 1fr 40px 58px;gap:8px;align-items:center;border:0;text-align:left;width:100%;padding:11px 0;font-size:13px}.num{text-align:right;font-variant-numeric:tabular-nums}.meter:nth-child(odd) i{background:#235570}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #e4edf2}th{font-size:10px}td button{font-size:13px;padding:4px 10px}.link{background:none;border:none;color:var(--sky);padding:3px}.label{padding:4px 8px;background:#e8f4fa;border-radius:5px;color:#14668c;font-size:12px;display:inline-block}.warn{color:#934310;background:#fff0dd}.timeline{display:flex;align-items:flex-end;gap:5px;height:114px;margin:12px 0}.timeline button{flex:1;background:none;border:none;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:3px;padding:0;min-width:0;font-size:11px}.timeline i{display:block;background:#269bc7;width:100%;max-width:80px;border-radius:4px 4px 0 0}.timeline button:hover i{background:#143c5c}.scroll{overflow:auto;max-height:620px}.clip{display:grid;grid-template-columns:66px 1fr auto;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:9px 3px}.clip.active{background:#eff9d8}.clip button{text-align:left;overflow-wrap:anywhere}.clip small{display:block}.tagtime{font-size:13px;font-variant-numeric:tabular-nums}.frame{position:relative;background:#081926;border-radius:10px;overflow:hidden;margin:12px 0}video{display:block;width:100%;min-height:180px;max-height:58vh}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}.painting{pointer-events:auto;cursor:crosshair}.pin{position:sticky;top:10px;align-self:start}textarea{width:100%;min-height:90px;display:block;margin:6px 0 10px;resize:vertical}label.field{display:block;font-weight:600;margin:10px 0}label.field input,label.field select{display:block;width:100%;margin-top:4px;font-weight:400}.report{white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0 14px}.sheet p{margin:6px 0 10px}dialog{border:none;border-radius:14px;padding:23px;color:var(--nav);width:min(560px,94%);max-height:92vh}dialog::backdrop{background:#0b223bc4}footer{margin:24px 0 5px;color:#526b7d;font-size:12px}#msg{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#163749;color:white;border-radius:10px;padding:13px 20px;z-index:4;max-width:90%}#msg:empty,[hidden]{display:none!important}.pitch{display:block;width:100%;height:auto;max-width:510px;margin-top:12px}details{margin-top:14px}summary{cursor:pointer;font-weight:600}.tight{margin:12px 0}.empty{padding:28px 12px;text-align:center}.notice{padding:10px 14px;border-radius:9px;margin:8px 0 16px;background:#fff4db;color:#79410b}hr{border:none;border-top:1px solid var(--line);margin:15px 0}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr;gap:9px}.pin{position:static}.pill{display:none}.brand{width:100%}.sheet{padding:14px}.card{padding:12px}.card strong{font-size:28px}nav{gap:15px}.meter{grid-template-columns:120px 1fr 28px 48px;gap:4px;font-size:12px}.cols{grid-template-columns:1fr}.timeline{overflow-x:auto}.timeline button{min-width:25px}header>div,main{padding:14px 3%}}
+@media print{body{background:white;font-size:11px}header button,header label,nav,.noPrint,footer,dialog,#msg,.mast .tools,button:not(.meter):not(.keep){display:none!important}header,header .brand b,header .pill,.card:first-child,.card:first-child strong,.card:first-child small,.card:first-child .k{color:#142e42;background:white}main,header>div{padding:8px}.grid,.cols{display:block}.cards{grid-template-columns:repeat(4,1fr)}.sheet,.card{padding:10px;break-inside:avoid;margin-bottom:8px}.grid .sheet{margin:8px 0}.card strong{font-size:23px}.scroll{max-height:none;overflow:visible}.bar,.bar i{print-color-adjust:exact}h1{font-size:23px}}
+</style>
+<header><div><span class="brand"><b>GE</b> Football Analysis</span><span class="pill">● &nbsp; Locale &nbsp; / &nbsp; Staff</span><button onclick="archive()">Archivio</button><button onclick="go(5)">Report staff</button><button class="accent" onclick="setup(true)">＋ Importa XML</button></div></header>
+<main><div id="mast" class="mast row"></div><nav id="nav"></nav><div id="body"></div><footer class="row"><span id="save"></span><button class="link" onclick="help()">Guida e criteri di calcolo</button></footer></main>
+<dialog id="modal"></dialog><div role="status" id="msg"></div>
+<script>
+'use strict';
+
+/*
+MIT License
+
+Copyright (c) 2026 Ali Shidqie
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+const initial=[];
+
+const phases=['Possesso','Non possesso','Transizione offensiva','Transizione difensiva','Palle inattive','Finalizzazione','Da classificare'];
+const sides=['A favore','Contro','Da verificare'],setpieces=['Angolo','Punizione','Rigore'];
+const norm=s=>String(s||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]/g,' ').replace(/\s+/g,' ');
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const enc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function classify(code,team='',a='',b=''){
+ const k=norm(code),t=norm(team);
+ let side=/\b(contro|subit[oi]|avversari[ao]|against|conceded)\b/.test(k)?1:/\b(a favore|nostr[oi]|segnat[oi]|fatto|pro)\b/.test(k)?0:t&&[norm(a),'team a'].includes(t)?0:t&&[norm(b),'team b'].includes(t)?1:2;
+ let type=code,p=6;
+ if(/\b(rigore|rigori|penalty|penalties)\b/.test(k)){type='Rigore';p=4}
+ else if(/\b(angolo|corner|angoli)\b/.test(k)){type='Angolo';p=4}
+ else if(/\b(punizion[ei]|free kick)\b/.test(k)){type='Punizione';p=4}
+ else if(/\b(transizione difensiva|defensive transition|perdita|riaggressione)\b/.test(k))p=3;
+ else if(/\b(transizione offensiva|attacking transition|ripartenza|contropiede|riconquista)\b/.test(k))p=2;
+ else if(/\b(fase di difesa|fase difensiva|non possesso|out of possession|pressing|blocco basso)\b/.test(k))p=1;
+ else if(/\b(fase di attacco|fase offensiva|possesso|in possession|costruzione|rifinitura|sviluppo)\b/.test(k))p=0;
+ else if(/^(gol|goal|rete)( |$)/.test(k)){type='Gol';p=5}
+ else if(/^(tiro|shot)( |$)/.test(k)){type='Tiro';p=5}
+ if(side===2&&!t&&[0,1,2,3].includes(p))side=0;
+ return {side,type,p};
+}
+function fromNodes(nodes,a,b){
+ const events=[];let bad=0,dupes=0;const keys=new Set();
+ const value=(n,key)=>n.getElementsByTagName(key)[0]?.textContent.trim()||'';
+ for(const n of nodes){
+ const v=k=>value(n,k), num=k=>v(k)===''?null:Number(v(k).replace(',','.'));
+ const code=v('code'),start=num('start'),end=num('end');
+ if(!code||!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<start||end>=1e8){bad++;continue}
+ const labels=Array.from(n.getElementsByTagName('label'),x=>[value(x,'group'),value(x,'text')]);
+ const lab=name=>labels.find(l=>name.includes(norm(l[0])))?.[1]||'';
+ const team=lab(['team','squadra']),player=lab(['player','giocatore','calciatore']);
+ const tag={code,start,end,team,player,labels,source:v('ID'),note:v('free_text'),x:num('pos_x'),y:num('pos_y'),...classify(code,team,a,b)};
+ const key=JSON.stringify({...tag,source:null});
+ if(keys.has(key)){dupes++;continue}keys.add(key);events.push(tag)
+ }
+ events.sort((x,y)=>x.start-y.start);
+ return {events,bad,dupes}
+}
+function parse(text,a,b){
+ if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('XML con dichiarazioni non supportate.');
+ const doc=new DOMParser().parseFromString(text,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('XML non valido. Usa l’esportazione Sportscode.');
+ const r=fromNodes(doc.querySelectorAll('ALL_INSTANCES instance'),a,b);
+ if(!r.events.length)throw Error('Nessun evento valido. Servono code, start ed end in XML Sportscode.');
+ return r
+}
+function duration(list){
+ let t=0,last=0;
+ for(let e of list.slice().sort((a,b)=>a.start-b.start)){t+=Math.max(0,e.end-Math.max(last,e.start));last=Math.max(last,e.end)}
+ return t
+}
+const kinds=['Angolo','Punizione','Rigore','Tiro','Gol'];
+function stats(es){
+ return kinds.map(k=>[k,...sides.map((_,i)=>es.filter(e=>e.type===k&&e.side===i).length)])
+}
+function toCSV(m,es){
+ const cell=x=>typeof x==='number'?String(x).replace('.',','):'"'+String(x??'').replace(/^[\s]*[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+ return '\uFEFF'+[['Partita','Data','ID','Inizio_s','Fine_s','Tag originale','Categoria','Fase','Direzione','Squadra XML','Giocatore','X','Y','Note','Preferito','Etichette'],...es.map(e=>[m.title,m.date,e.source,e.start,e.end,e.code,e.type,phases[e.p],sides[e.side],e.team,e.player,e.x,e.y,e.note,e.star?'Sì':'No',JSON.stringify(e.labels)])].map(row=>row.map(cell).join(';')).join('\r\n')
+}
+function toXML(m,es){
+ const codes={Angolo:'Corner',Punizione:'Free kick',Rigore:'Penalty',Tiro:'Shot',Gol:'Goal'};
+ return '<?xml version="1.0" encoding="UTF-8"?><file><ALL_INSTANCES>'+es.map((e,i)=>{
+ let labels=e.labels.filter(l=>!['team','squadra','player','giocatore','calciatore','ge origine'].includes(norm(l[0])));
+ labels.push(['GE origine',e.code]);
+ if(e.side!==2)labels.push(['Team',e.side===0?m.a:m.b]);
+ if(e.player)labels.push(['Player',e.player]);
+ return `<instance><ID>${i+1}</ID><code>${enc(Object.hasOwn(codes,e.type)?codes[e.type]:e.type)}</code><start>${e.start}</start><end>${e.end}</end>${labels.map(l=>`<label><group>${enc(l[0])}</group><text>${enc(l[1])}</text></label>`).join('')}<free_text>${enc(e.note)}</free_text>${Number.isFinite(e.x)&&Number.isFinite(e.y)?`<pos_x>${e.x}</pos_x><pos_y>${e.y}</pos_y>`:''}</instance>`
+ }).join('')+'</ALL_INSTANCES></file>'
+}
+
+
+const $=id=>document.getElementById(id),h=enc,storeKey='GE-v1-'+(initial.length?'staff':'base');
+const opts=(arr,v)=>arr.map((x,i)=>`<option value="${i}" ${i===v?'selected':''}>${h(x)}</option>`).join('');
+const pages=['Sintesi','Video ed eventi','Palle inattive','Team Studio','Pre-partita','Report staff'];
+let db=[],m,page=0,filter={},selected=null,vidURL='',endAt=null,queue=[],timer,focusFile='';
+const uid=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
+const blank=()=>({id:uid(),title:'Nuova sessione',a:'Squadra A',b:'Squadra B',file:'',date:'',events:[],notes:{},bad:0,dupes:0});
+function toast(s){$('msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',4700)}
+function persist(){
+ try{localStorage.setItem(storeKey,JSON.stringify(db));$('save').textContent='Salvato in questo browser · Per conservare le modifiche usa Archivio → Backup'}
+ catch{$('save').textContent='Salvataggio locale non disponibile. Esporta un backup prima di chiudere.'}
+}
+function dialog(title,content){
+ $('modal').innerHTML=`<div class="row"><h2>${title}</h2><button aria-label="Chiudi" onclick="$('modal').close()">×</button></div>${content}`;
+ if(!$('modal').open)$('modal').showModal()
+}
+function choose(i){
+ if(vidURL)URL.revokeObjectURL(vidURL);vidURL='';focusFile='';m=db[i];selected=null;filter={};go(0)
+}
+function go(i){
+ page=i;queue=[];endAt=null;
+ $('mast').innerHTML=`<div><div class="k">${h(m.date||'Data da indicare')} &nbsp; / &nbsp; ${h(m.file||'Sessione manuale')}</div><h1>${h(m.title)}</h1><span class="sub">${h(m.a)} &nbsp; · &nbsp; ${h(m.b)} &nbsp; / &nbsp; Tempi riferiti al video</span></div><div class="tools"><select aria-label="Sessione" onchange="choose(+this.value)">${opts(db.map(x=>x.title),db.indexOf(m))}</select><button onclick="setup(false)">Modifica gara</button></div>`;
+ $('nav').innerHTML=pages.map((t,j)=>`<button onclick="go(${j})" class="${j===i?'current':''}">${t}</button>`).join('');
+ $('body').innerHTML=[summary,videoPage,pieces,team,pre,report][i]();
+ if(i===1)initVideo();
+ window.scrollTo(0,0)
+}
+function saveFile(name,data,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function download(format,subset=false){
+ const list=subset?filtered():m.events;
+ if(!list.length)return toast('Nessun evento da esportare.');
+ const name='GE_'+m.title.replace(/[^a-z0-9àèìòù]+/gi,'_');
+ if(format==='csv')saveFile(name+'.csv',toCSV(m,list),'text/csv;charset=utf-8');
+ else saveFile(name+'.xml',toXML(m,list),'application/xml')
+}
+function field(key,title,v='',type='text'){
+ return `<label class="field">${title}<input type="${type}" id="${key}" value="${h(v)}" maxlength="160" ${type==='number'?'min="0" step="0.001"':''}></label>`
+}
+function setup(fresh){
+ const x=fresh?blank():m;
+ dialog(fresh?'Importa una sessione':'Dati della gara',`<form id="match">${fresh?'<p>Usa un XML Sportscode di LiveTag Pro oppure lascia il file vuoto per iniziare a mano.</p><input type="file" id="xml" accept=".xml">':''}
+ ${field('title','Titolo della sessione',x.title)}<div class="cols">${field('a','Squadra osservata',fresh?m.a:x.a)}${field('b','Avversaria',x.b)}</div>
+ ${field('date','Data della gara',x.date,'date')}<p class="sub">“A favore” e “contro” si riferiscono alla squadra osservata. Ogni XML viene trattato come una sessione separata.</p>
+ <p id="issue" class="warn"></p><button class="strong">${fresh?'Crea sessione':'Salva modifiche'}</button></form>`);
+ if(fresh)$('xml').onchange=()=>{if($('xml').files[0]&&$('title').value===x.title)$('title').value=$('xml').files[0].name.replace(/\.xml$/i,'')};
+ $('match').onsubmit=async ev=>{
+ ev.preventDefault();try{
+ const [title,a,b,date]=['title','a','b','date'].map(id=>$(id).value.trim());if(!title||!a||!b||norm(a)===norm(b))throw Error('Indica titolo e due squadre distinte.');
+ const file=fresh&&$('xml').files[0];let extra={};
+ if(file){
+ if(file.size>12000000)throw Error('File troppo grande. Esporta una singola gara in XML.');
+ const r=parse(await file.text(),a,b);
+ let key=es=>JSON.stringify(es.map(t=>[t.code,t.start,t.end,t.player,t.team]));
+ const previous=db.find(y=>key(y.events)===key(r.events));
+ if(previous)throw Error('Eventi già presenti in '+previous.title);
+ extra={file:file.name,...r}
+ }
+ Object.assign(x,{title,a,b,date},extra);
+ if(!fresh)for(let e of m.events)if(!e.edited)e.side=classify(e.code,e.team,a,b).side;
+ if(fresh){
+ if(db.length===1&&!db[0].events.length&&!Object.values(db[0].notes).some(Boolean)&&db[0].title==='Nuova sessione'&&!db[0].date&&db[0].a==='Squadra A'&&db[0].b==='Squadra B')db.pop();
+ db.unshift(x)
+ }$('modal').close();persist();if(fresh)choose(0);else go(page);
+ }catch(e){$('issue').textContent=e.message}
+ }
+}
+function archive(){
+ dialog('Archivio locale',`<p>${db.length} sessioni in questo browser. I video rimangono sul computer e vanno ricollegati a ogni apertura.</p>
+ ${db.map((x,i)=>`<div class="row tight"><button class="link" onclick="$('modal').close();choose(${i})">${h(x.title)}</button><small>${h(x.date)} · ${x.events.length} eventi</small></div>`).join('')}<hr><div class="tools"><button class="strong" onclick="saveFile('GE_Archivio_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db),'application/json')">Backup JSON</button>
+ <label class="btn">Recupera backup<input type="file" hidden accept=".json" onchange="restore(this)"></label></div><p class="sub">Il ripristino aggiunge solo sessioni con ID assente. I dati esistenti restano invariati.</p>`)
+}
+async function restore(input){
+ try{
+ const list=JSON.parse(await input.files[0].text());
+ if(!Array.isArray(list)||!list.every(x=>x&&typeof x.title==='string'&&typeof x.id==='string'&&typeof x.a==='string'&&typeof x.b==='string'&&x.notes&&typeof x.notes==='object'&&Array.isArray(x.events)&&x.events.every(e=>typeof e.code==='string'&&typeof e.type==='string'&&Array.isArray(e.labels)&&e.labels.every(l=>Array.isArray(l)&&typeof l[0]==='string')&&Number.isFinite(e.start)&&Number.isFinite(e.end)&&e.start>=0&&e.end>=e.start&&e.end<1e8&&[0,1,2].includes(e.side)&&Number.isInteger(e.p)&&phases[e.p])))throw Error();
+ let added=0;for(let x of list)if(!db.some(y=>y.id===x.id)){db.push(x);added++}
+ persist();go(page);archive();toast(added+' nuove sessioni')
+ }catch{alert('Scegli un backup JSON valido di GE Football Analysis.')}
+}
+function jump(f){filter=f;selected=null;go(1)}
+function cards(){
+ let es=m.events,ps=es.filter(e=>e.p===4);
+ return '<div class="cards">'+[['Eventi',es.length,'Tag disponibili'],['Durata coperta',clock(duration(es)),'Intervalli uniti · min:sec'],['Palle inattive',ps.length,'Angoli, punizioni e rigori'],['Clip scelte',es.filter(e=>e.star).length,'Selezione per lo staff']].map(([k,n,t])=>`<div class="card"><span class="k">${k}</span><strong>${n}</strong><small>${t}</small></div>`).join('')+'</div>'
+}
+function matrix(es,only=false,plain=false){
+ return `<table><thead><tr><th>Evento</th><th>Pro</th><th>Contro</th><th>Da verificare</th></tr></thead><tbody>${stats(es).slice(0,only?3:5).map(([k,...v])=>`<tr><td>${k}</td>${v.map((n,i)=>`<td>${n?plain?n:`<button onclick="jump({type:'${k}',side:${i}})">${n}</button>`:'—'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="sub">— Nessun tag corrispondente. I conteggi descrivono il file e possono essere parziali.</p>`
+}
+function meters(es){
+ let counts=phases.map((_,i)=>es.filter(e=>e.p===i));
+ return counts.map((arr,i)=>arr.length?`<button class="meter" onclick="jump({p:${i}})"><span>${phases[i]}</span><span class="bar"><i style="width:${100*arr.length/Math.max(...counts.map(a=>a.length),1)}%"></i></span><b class="num">${arr.length}</b><span class="num sub">${clock(duration(arr))}</span></button>`:'').join('')
+}
+
+function pitch(svg,action=''){
+ return `<svg class="pitch" viewBox="0 0 105 68" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;cursor:crosshair;aspect-ratio:105/68" ${action}><rect width="105" height="68" fill="#143e43"/><g stroke="#86b2af" stroke-width=".28" fill="none"><rect x=".3" y=".3" width="104.4" height="67.4"/><path d="M52.5 0V68M0 13.84H16.5V54.16H0M105 13.84H88.5V54.16H105M0 24.84H5.5V43.16H0M105 24.84H99.5V43.16H105"/><circle cx="52.5" cy="34" r="9.15"/><circle cx="11" cy="34" r=".4"/><circle cx="94" cy="34" r=".4"/><path d="M16.5 26.69A9.15 9.15 0 0 1 16.5 41.31M88.5 26.69A9.15 9.15 0 0 0 88.5 41.31"/></g>${svg}</svg>`
+}
+function validPoint(e){return Number.isFinite(e.x)&&Number.isFinite(e.y)&&e.x>=0&&e.x<=105&&e.y>=0&&e.y<=68}
+function mapView(){
+ const dots=m.events.filter(validPoint);
+ const cells=new Array(18).fill(0);
+ for(let e of dots)cells[Math.min(5,Math.floor(e.x/17.5))+6*Math.min(2,Math.floor(e.y/(68/3)))]++;
+ let heat=cells.map((n,i)=>`<rect x="${i%6*17.5}" y="${Math.floor(i/6)*68/3}" width="17.5" height="${68/3}" fill="#caf05c" opacity="${n/Math.max(1,...cells)*.6}" stroke="#c5e85b" stroke-width=".15"/><text x="${i%6*17.5+8.75}" y="${Math.floor(i/6)*68/3+12}" font-size="3.7" fill="#fff" text-anchor="middle">${n||'·'}</text>`).join('');
+ return `<section class="sheet"><h2>Posizioni sul campo</h2><p>${dots.length} su ${m.events.length} tag con coordinate valide · Campo 105 × 68, origine in alto a sinistra. ${dots.length?'Seleziona un punto per rivedere la clip.':'Apri un tag in Video ed eventi per assegnare la posizione.'}</p>${dots.length?`<div class="grid"><div>${pitch(dots.map(e=>`<circle onclick="jump({});playAt(${m.events.indexOf(e)})" cx="${e.x}" cy="${e.y}" r="1.25" fill="${['#caf05c','#ff9766','#ffffff'][e.side]}" stroke="#102739" stroke-width=".2"><title>${h(e.code)} · ${clock(e.start)}</title></circle>`).join(''))}<small>Verde a favore · Arancione contro · Bianco da verificare</small></div><div>${pitch(heat)}<small>Frequenza degli eventi per zona · Orientamento originale</small></div></div>`:''}</section>`
+}
+let point;
+function mark(event){
+ if(!event)point={x:null,y:null};
+ else{const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(event.currentTarget.getScreenCTM().inverse());point={x:Math.min(105,Math.max(0,+p.x.toFixed(2))),y:Math.min(68,Math.max(0,+p.y.toFixed(2)))}}
+ drawField()
+}
+function drawField(){
+ $('location').innerHTML=pitch(validPoint(point)?`<circle cx="${point.x}" cy="${point.y}" r="1.8" fill="#caf05c"/>`:'','onclick="mark(event)"');
+ $('xy').textContent=validPoint(point)?point.x+' × '+point.y:'Posizione non indicata'
+}
+
+function summary(){
+ if(!m.events.length)return `<section class="sheet empty"><h2>Inizia dalla partita</h2><p>Importa i tag di LiveTag Pro o apri il video per annotare le azioni.</p><div class="tools" style="justify-content:center"><button class="strong" onclick="setup(true)">Importa XML</button><button onclick="jump({})">Apri video ed eventi</button></div></section>`;
+ let es=m.events,last=es.at(-1).start,step=Math.max(300,Math.ceil(last/300/24)*300),blocks=Array.from({length:1+Math.floor(last/step)},()=>0);
+ for(let e of es)blocks[Math.floor(e.start/step)]++;
+ return `${m.bad||m.dupes?`<div class="notice">${h(m.bad)} eventi non validi e ${h(m.dupes)} duplicati identici esclusi.</div>`:''}${cards()}<div class="grid"><section class="sheet"><div class="row"><h2>Fasi di gioco</h2><small>Tag &nbsp; / &nbsp; Durata</small></div>${meters(es)}<p class="sub">Le barre confrontano i conteggi. La durata dei tag di fase non misura il possesso palla.</p><button class="link" onclick="jump({})">Vedi tutti gli eventi →</button></section>
+ <section class="sheet"><div class="row"><h2>Pro e contro</h2><button class="link" onclick="go(2)">Piazzati →</button></div>${matrix(es)}<button onclick="download('csv')">CSV per Excel</button> <button onclick="download('xml')">XML normalizzato</button></section></div>
+ <section class="sheet"><div class="row"><h2>Distribuzione degli eventi</h2><small>Tag iniziati ogni ${step/60} minuti video</small></div><div class="timeline">${blocks.map((n,i)=>`<button title="${n} eventi" onclick="jump({from:${i*step},to:${(i+1)*step}})">${n}<i style="height:${Math.max(2,65*n/Math.max(...blocks))}px"></i>${i*step/60}′</button>`).join('')}</div></section>${mapView()}`
+}
+function pieces(){
+ const es=m.events.filter(e=>e.p===4);
+ return `<div class="grid"><section class="sheet"><h2>Palle inattive</h2>${matrix(es,true)}<button onclick="jump({p:4})">Rivedi le azioni</button><p class="sub">Un tag di rigore identifica una clip. Esito, eventuale ripetizione e assegnazione vanno verificati sul video.</p></section><section class="sheet"><h2>Osservazioni sui piazzati</h2>${note('sp','Battuta, blocchi, marcature, seconda palla e contromisure')}</section></div><section class="sheet"><h2>Sequenze in ordine video</h2>${es.map(e=>clip(e)).join('')||'Nessuna sequenza taggata.'}</section>`
+}
+function clip(e){
+ const i=m.events.indexOf(e);
+ return `<div class="clip ${selected===e?'active':''}" id="clip${i}"><button class="link tagtime" onclick="playAt(${i})">▶ ${clock(e.start)}</button><button class="link" onclick="editEvent(${i})">${h(e.code)} ${e.star?'★':''}<small>${h(e.player)} ${h(e.note||phases[e.p])} · ${clock(e.end-e.start)}</small></button><span class="label ${e.side===2?'warn':''}">${sides[e.side]}</span></div>`
+}
+function note(id,label){return `<label>${label}<textarea oninput="m.notes['${id}']=this.value;persist()">${h(m.notes[id]||'')}</textarea></label>`}
+function team(){
+ return `<div class="sheet"><h2>Team Studio · ${h(m.b)}</h2><p>Descrivi il comportamento dell’avversaria nella fase corrispondente della squadra osservata. Registra anche le eccezioni.</p></div><div class="grid">${phases.slice(0,5).map((p,i)=>`<section class="sheet"><div class="row"><h2>${p}</h2><button class="link" onclick="jump({p:${i}})">${m.events.filter(e=>e.p===i).length} clip →</button></div>${note(i===4?'sp':'p'+i,'Comportamento, minuto video e possibile risposta')}</section>`).join('')}<section class="sheet"><h2>Contesto</h2>${note('contesto','Modulo, risultato parziale, cambi e limiti del campione')}</section></div>`
+}
+function pre(){
+ const matches=db.filter(x=>norm(x.b)===norm(m.b)&&norm(x.a)===norm(m.a)&&norm(m.b)!=='avversaria'&&norm(m.b)!=='squadra b');
+ return `<section class="sheet"><h2>Piano gara · ${h(m.b)}</h2><p>${matches.length?matches.length+' sessioni con la stessa coppia di squadre. Verifica se sono tempi della stessa partita.':'Indica i nomi delle squadre in Modifica gara per confrontare le sessioni.'}</p>${matches.map(x=>`<p><b>${h(x.title)}</b> · ${x.events.length} tag · ${x.events.filter(e=>e.p===4).length} piazzati</p>`).join('')}</section><section class="sheet"><h2>Priorità per il campo</h2>${[1,2,3].map(i=>note('pre'+i,i+' · Segnale osservato, contromisura e indicatore di riuscita')).join('')}<button class="strong" onclick="go(5)">Prepara il report</button></section>`
+}
+function report(){
+ const read=(id,s)=>m.notes[id]?`<h3>${s}</h3><div class="report">${h(m.notes[id])}</div>`:'';
+ return `<div class="row tight"><h2>Rapporto tecnico · Interno staff</h2><div class="tools noPrint"><button onclick="jump({star:true})">Clip scelte</button><button class="strong" onclick="window.print()">Stampa / PDF</button></div></div>${cards()}
+ <section class="sheet"><h2>Post-partita · Eventi codificati</h2>${matrix(m.events,false,true)}${phases.map((p,i)=>{const a=m.events.filter(e=>e.p===i);return a.length?`<p>${p} · ${a.length} tag · ${clock(duration(a))} min:sec</p>`:''}).join('')}<p class="sub">Copertura limitata agli intervalli taggati. Nessuna deduzione automatica del risultato o del possesso.</p>${read('contesto','Contesto')}</section>
+ <section class="sheet"><h2>Analisi tattica e piano gara</h2>${phases.slice(0,5).map((p,i)=>read(i===4?'sp':'p'+i,p)).join('')}${[1,2,3].map(i=>read('pre'+i,'Priorità '+i)).join('')}<div class="noPrint">${note('sintesi','Conclusioni per il mister')}<button onclick="go(5)">Aggiorna anteprima</button></div><div id="conclusion" class="report">${h(m.notes.sintesi||'')}</div></section>
+ <section class="sheet"><h2>Episodi selezionati</h2>${m.events.filter(e=>e.star).map(e=>`<p><b>${clock(e.start)}–${clock(e.end)} · ${h(e.code)}</b> · ${sides[e.side]} ${h(e.player)}<br>${h(e.note)}</p>`).join('')||'Nessuna clip selezionata.'}</section>`
+}
+
+
+function filtered(){
+ return m.events.filter(e=>(filter.p==null||e.p===filter.p)&&(filter.side==null||e.side===filter.side)&&(!filter.type||e.type===filter.type)&&(!filter.star||e.star)&&(filter.from==null||e.start>=filter.from&&e.start<filter.to)&&(!filter.q||norm([e.code,e.player,e.note,e.type].join(' ')).includes(norm(filter.q))))
+}
+function videoPage(){
+ return `<div class="grid"><section class="sheet pin"><div class="row"><h2>Revisione video</h2><label class="btn strong">Collega video<input hidden id="movie" type="file" accept="video/*"></label></div><p class="sub" id="fileName">${h(focusFile||'Seleziona il video locale con gli stessi tempi dei tag.')}</p>
+ <div class="frame"><video controls playsinline id="v"></video><canvas id="ink"></canvas></div>
+ <div class="tools"><button onclick="draw()" id="draw">Disegna</button><button onclick="clearInk()">Pulisci</button><button onclick="editEvent(-1)">＋ Tag</button><button onclick="playlist()">Riproduci filtrate</button></div>
+ <div id="current" class="tight"></div><small>Il disegno resta sul fotogramma in pausa. Si cancella alla ripresa. Premi il nome del tag per correggerlo o sceglierlo per il report.</small>
+ </section><section class="sheet"><div class="row"><h2 id="count"></h2><button class="link" onclick="jump({})">Azzera filtri</button></div>
+ <div class="tools tight"><select aria-label="Fase" onchange="changeFilter('p',this.value)"><option value="">Tutte le fasi</option>${opts(phases,filter.p)}</select>
+ <select aria-label="Direzione" onchange="changeFilter('side',this.value)"><option value="">Entrambe le squadre</option>${opts(sides,filter.side)}</select><label><input type="checkbox" ${filter.star?'checked':''} onchange="filter.star=this.checked;refresh()"> ★ Scelte</label></div>
+ <div class="tools"><input type="search" aria-label="Cerca" placeholder="Tag, giocatore o nota" value="${h(filter.q)}" oninput="filter.q=this.value;refresh()"><button onclick="download('csv',true)">CSV filtrato</button></div>
+ <p class="sub">${h(filter.type||'')} ${filter.from!=null?clock(filter.from)+' – '+clock(filter.to):''}</p><div id="clips" class="scroll"></div></section></div>`
+}
+function changeFilter(k,x){filter[k]=x===''?null:+x;refresh()}
+function refresh(){
+ queue=[];const rows=filtered();
+ $('count').textContent=rows.length+' eventi';
+ $('clips').innerHTML=rows.map(clip).join('')||'<p>Nessun tag per questi filtri.</p>';
+ $('current').innerHTML=selected?`<b>${h(selected.code)}</b> · ${clock(selected.start)} – ${clock(selected.end)}<div class="report">${h(selected.note)}</div><button onclick="editEvent(${m.events.indexOf(selected)})">Modifica clip</button> <button onclick="selected.star=!selected.star;persist();refresh()">${selected.star?'★ Rimuovi dalla selezione':'☆ Per il report'}</button>`:'Scegli un minuto nell’elenco per aprire la clip.'
+}
+function initVideo(){
+ refresh();const v=$('v'),c=$('ink');
+ v.onerror=()=>toast('Video non leggibile. Prova un MP4 H.264.');
+ v.onloadedmetadata=()=>{if(selected)v.currentTime=Math.min(selected.start,v.duration)};
+ if(vidURL)v.src=vidURL;
+ $('movie').onchange=ev=>{
+ const file=ev.target.files[0];if(!file)return;
+ if(vidURL)URL.revokeObjectURL(vidURL);vidURL=URL.createObjectURL(file);v.src=vidURL;focusFile=file.name;$('fileName').textContent=focusFile;endAt=null;queue=[]
+ };
+ v.onplay=clearInk;
+ v.ontimeupdate=()=>{if(endAt!==null&&v.currentTime>=endAt){v.pause();endAt=null;if(queue.length)playAt(queue.shift(),true)}};
+ v.onended=()=>{if(queue.length)playAt(queue.shift(),true)};
+ const ctx=c.getContext('2d');let drawing=false;
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drawing=true;ctx.beginPath();ctx.moveTo(e.offsetX,e.offsetY)};
+ c.onpointermove=e=>{if(drawing){ctx.lineTo(e.offsetX,e.offsetY);ctx.stroke()}};
+ c.onpointerup=c.onpointercancel=()=>drawing=false
+}
+function draw(){
+ if(!$('v').src)return toast('Collega il video prima di disegnare.');
+ const c=$('ink');if(c.classList.contains('painting'))return clearInk();
+ $('v').pause();c.width=c.clientWidth;c.height=c.clientHeight;c.classList.add('painting');$('draw').textContent='Esci dal disegno';
+ const ctx=c.getContext('2d');ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle='#d2ff48'
+}
+function clearInk(){const c=$('ink');c.classList.remove('painting');c.width=c.width;$('draw').textContent='Disegna'}
+function playlist(){const rows=filtered();if(!rows.length||!vidURL)return toast('Servono almeno una clip e un video.');queue=rows.map(e=>m.events.indexOf(e));playAt(queue.shift(),true)}
+function playAt(i,more=false){
+ if(page!==1)jump({p:4});const rest=more?queue:[];
+ selected=m.events[i];const v=$('v');refresh();queue=rest;clearInk();
+ $('clip'+i)?.scrollIntoView({block:'nearest'});
+ if(!vidURL)return toast('Collega il video della sessione.');
+ if(selected.start>=v.duration)return toast('Minuto oltre la durata del video. Controlla il file.');
+ v.currentTime=selected.start;endAt=Math.max(selected.end,selected.start+0.5);
+ v.play().catch(()=>toast('Avvia la riproduzione dal video.'))
+}
+function editEvent(i){
+ const e=m.events[i]||{start:Math.floor($('v')?.currentTime||0),code:'',p:6,side:2,labels:[],source:'GE-'+uid(),team:'',x:null,y:null};
+ $('v')?.pause();
+ dialog(i<0?'Nuovo evento':'Dettagli della clip',`<form id="edit">${field('code','Tag',e.code)}
+ <div class="cols">${field('start','Inizio in secondi',e.start,'number')}${field('end','Fine in secondi',e.end??e.start+8,'number')}</div>
+ <div class="cols"><label class="field">Fase<select id="p">${opts(phases,e.p)}</select></label><label class="field">Direzione<select id="side">${opts(sides,e.side)}</select></label></div>
+ <label class="field">Categoria statistica<select id="kind">${opts([...kinds,'Altro'],kinds.includes(e.type)?kinds.indexOf(e.type):5)}</select></label>${field('player','Giocatore',e.player)}
+ <details><summary>Posizione sul campo · <span id="xy"></span></summary><div id="location"></div><button type="button" class="link" onclick="mark(null)">Rimuovi posizione</button></details><label>Nota tattica<textarea id="tagNote">${h(e.note)}</textarea></label>
+ <div class="row"><label><input type="checkbox" id="star" ${e.star?'checked':''}> ★ Includi nel report</label><button class="strong">Salva</button></div><p class="warn" id="problem"></p></form>`);
+ point={x:e.x,y:e.y};drawField();$('edit').noValidate=true;
+ $('code').onchange=()=>{let t=classify($('code').value,e.team,m.a,m.b);$('kind').value=kinds.includes(t.type)?kinds.indexOf(t.type):5;$('side').value=t.side;$('p').value=t.p};
+ $('edit').onsubmit=ev=>{
+ ev.preventDefault();const start=$('start').valueAsNumber,end=$('end').valueAsNumber,code=$('code').value.trim(),kind=+$('kind').value;
+ if(!code||!(start>=0&&end>=start&&end<1e8))return $('problem').textContent='Verifica il tag e gli estremi della clip.';
+ const type=kinds[kind]||code;
+ Object.assign(e,{...point,code,start,end,p:kind<3?4:+$('p').value,side:+$('side').value,player:$('player').value.trim(),note:$('tagNote').value,star:$('star').checked,type,edited:true});
+ if(i<0)m.events.push(e);m.events.sort((a,b)=>a.start-b.start);$('modal').close();persist();selected=e;endAt=null;if(page===1)refresh();else go(page)
+ }
+}
+function help(){
+ dialog('Guida rapida',`<p><b>1. Sessione.</b> Importa un XML Sportscode con ALL_INSTANCES. Ogni sessione mantiene il suo orologio. Imposta i nomi delle squadre e la data in Modifica gara.</p>
+ <p><b>2. Video.</b> Seleziona un file locale con lo stesso montaggio dell’XML. I tempi indicano minuti e secondi del filmato. Fai clic sull’orario per rivedere la clip, sul nome per modificarla. Segna con ★ le azioni da discutere.</p>
+ <p><b>3. Interpretazione.</b> Il conteggio considera ogni tag valido una volta. Si escludono copie identiche salvo ID. Gli intervalli sovrapposti contano una volta sola nella durata coperta. I tempi di fase possono sovrapporsi tra categorie. I tiri, i gol e i rigori sono categorie distinte.</p>
+ <p><b>4. Direzione.</b> “Subito” e “contro” prevalgono sulla squadra XML. Le fasi senza squadra si riferiscono alla squadra osservata. Correggi le ambiguità prima di usare i dati. Il file XML normalizzato traduce i cinque tipi statistici e conserva il tag come etichetta. Usa il backup JSON per conservare note e selezioni.</p>
+ <p><b>5. Staff.</b> Compila Team Studio e Pre-partita. In Report staff scegli Stampa e salva come PDF. Il backup è privato e non contiene il video. I file .ltp3 richiedono l’esportazione XML da LiveTag Pro.</p>
+ <p class="sub">GE Football Analysis · Edizione offline 1.0. Basata sul formato di importazione di MyFootballLens, Ali Shidqie, MIT. Elaborazione sul dispositivo.</p>`)
+}
+try{db=JSON.parse(localStorage.getItem(storeKey)||'[]')}catch{}
+if(!Array.isArray(db)||!db.length)db=initial.length?initial:[blank()];
+choose(0);persist();
+document.addEventListener('input',e=>{if(page===5&&e.target.tagName==='TEXTAREA'&&$('conclusion'))$('conclusion').textContent=e.target.value});
+
+</script></html>

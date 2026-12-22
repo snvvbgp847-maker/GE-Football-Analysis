@@ -47,3 +47,11 @@ tests/test_local_*.py
 # Lens Data: a private companion tool, shared on request (see README "Getting match data")
 lensdata/
 lensdata.bat
+
+# GE Football Analysis · private local files
+.venv-ge/
+GE_Archivio*.json
+*.ltp3
+*.xml
+*.csv
+GE/privato/
