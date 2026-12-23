@@ -1,5 +1,9 @@
 # GE Football Analysis
 
+**[Guida per Mac e dati avanzati](GE/MAC.md)** · [Scarica ZIP](https://github.com/snvvbgp847-maker/GE-Football-Analysis/archive/refs/heads/main.zip)
+
+Per le mappe di mplsoccer, le timeline Kloppy, StatsBomb Open Data e il modello Poisson di penaltyblog, estrai lo ZIP e avvia `GE/Avvia_GE_Mac.command` come indicato nella guida. Le integrazioni sono incluse nel progetto. Per trasferire le sessioni private usa Archivio → Backup JSON e poi Recupera backup nella nuova app.
+
 **[Apri la cartella GE](GE/)** · [Guida in italiano](GE/README.md) · [Edizione offline](GE/GE_Football_Analysis.html)
 
 Scarica il file HTML con **Download raw file** e aprilo nel browser. L’edizione italiana importa XML Sportscode, collega il video locale, raggruppa le azioni per fase e genera un report per lo staff. Il modello pubblico non contiene dati di partite. Conserva i tuoi file privati fuori dal repository.

@@ -1,5 +1,7 @@
 # GE Football Analysis
 
+**[Dati avanzati e avvio su Mac](MAC.md)** · La dashboard Python aggiunge le quattro integrazioni alla versione offline descritta sotto.
+
 Edizione italiana per l’analisi video e tattica di una partita. Il file [GE_Football_Analysis.html](GE_Football_Analysis.html) funziona in locale. Salvalo con **Download raw file** e aprilo in un browser aggiornato. Non richiede connessione, server o installazione. Il modello pubblico è vuoto.
 
 ## Prima partita
@@ -24,6 +26,6 @@ Edizione italiana per l’analisi video e tattica di una partita. Il file [GE_Fo
 
 Il codice originario di [MyFootballLens](https://github.com/as13af/MyFootballLens) è separato dall’edizione italiana. Per usarlo su Mac con Python 3.11+ con Tk, FFmpeg e ffprobe, dalla radice del progetto esegui `bash GE/Avvia_editor_Mac.command`. Il programma controlla i prerequisiti, crea un ambiente Python locale e scarica le dipendenze alla prima esecuzione. Richiede accesso a Internet per questo passaggio. Per interromperlo usa Ctrl+C. L’interfaccia originale è in inglese. La compatibilità completa con macOS non è certificata.
 
-L’editor può importare l’XML normalizzato e include funzionalità di montaggio aggiuntive. Mantieni i progetti privati fuori dai file versionati. Il codice GE non dipende da altri repository. Per i test dei dati esegui `node --test GE/test.mjs` con Node 20 o successivo.
+L’editor può importare l’XML normalizzato e include funzionalità di montaggio aggiuntive. Mantieni i progetti privati fuori dai file versionati. La sola edizione HTML funziona senza dipendenze esterne. Per i test dei dati esegui `node --test GE/test.mjs` con Node 20 o successivo.
 
 Edizione GE basata sullo schema di importazione Sportscode di MyFootballLens, © 2026 Ali Shidqie. Vedi [licenza MIT](../LICENSE) e [marchi](../TRADEMARKS.md). Nessun logo del progetto originario è usato nell’edizione GE.

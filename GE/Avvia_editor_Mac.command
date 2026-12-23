@@ -2,13 +2,13 @@
 # Launcher for the upstream video editor. Leaves the offline edition independent.
 set -eu
 cd "$(dirname "$0")/.."
-export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="/opt/homebrew/opt/ffmpeg-full/bin:/usr/local/opt/ffmpeg-full/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 fail() {
   printf '%s\n' "$1" "Puoi usare GE/GE_Football_Analysis.html anche senza il modulo video avanzato."
   exit 1
 }
 python=""
-for candidate in python3.13 python3.12 python3.11 python3; do
+for candidate in python3.12 python3.13 python3.11 python3; do
   if command -v "$candidate" >/dev/null && "$candidate" -c 'import sys, tkinter; assert sys.version_info >= (3,11)' 2>/dev/null; then
     python="$candidate"
     break

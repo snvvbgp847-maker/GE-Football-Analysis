@@ -1,0 +1,7 @@
+mplsoccer==1.8.2
+kloppy==3.19.1
+penaltyblog==1.14.0
+numpy>=2.0,<2.4
+pandas>=2.2,<3
+matplotlib>=3.9,<3.11
+requests>=2.32,<3
